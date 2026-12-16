@@ -46,7 +46,7 @@ class SupersetResourceUtils:
         for column_param, raw_value in requested.items():
             column = columns_by_param.get(column_param)
             if column is None:
-                logger.debug('No native filter for "%s" in dashboard %s', column_param, dashboard_id)
+                logger.debug('Ignoring unknown native filter for dashboard %s', dashboard_id)
                 continue
             filter_id = filter_ids[column]
             value = int(raw_value) if raw_value.isdigit() else raw_value
@@ -77,5 +77,5 @@ class SupersetResourceUtils:
             filters_query = SupersetResourceUtils.build_native_filters_query(dashboard_id, request_args)
             return f"/superset/dashboard/{dashboard_id}/{filters_query}"
         except Exception as e:
-            logger.debug('Unable to resolve dashboard landing url: %s', e)
+            logger.debug('Unable to resolve dashboard landing url')
             return default_url
