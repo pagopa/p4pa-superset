@@ -46,14 +46,16 @@ class SupersetDatabaseUtils:
             logger.warning(f'Invalid json_metadata for dashboard {dashboard_id}')
             return {}
 
-        return {
-            column_name: native_filter['id']
-            for native_filter in filters
-            for column_name in [
-                ((native_filter.get('targets') or [{}])[0].get('column') or {}).get('name')
-            ]
-            if column_name
-        }
+        filter_ids_by_column = {}
+        for native_filter in filters:
+            targets = native_filter.get('targets') or [{}]
+            column = targets[0].get('column') or {}
+            column_name = column.get('name')
+
+            if column_name:
+                filter_ids_by_column[column_name] = native_filter['id']
+
+        return filter_ids_by_column
 
     @staticmethod
     def fetch_superset_datasource(database_name, schema, datasource_name):
