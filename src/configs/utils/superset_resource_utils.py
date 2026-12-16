@@ -28,16 +28,19 @@ class SupersetResourceUtils:
 
     @staticmethod
     def build_native_filters_query(dashboard_id, request_args):
-        """Translate 'filter-<column>' params into the dashboard 'native_filters' query string."""
-        requested = {
-            key[len(FILTER_PARAM_PREFIX):]: value
-            for key, value in request_args.items()
-            if key.startswith(FILTER_PARAM_PREFIX) and value
-        }
-        if not requested:
-            return ''
+       """Return the native_filters URL suffix, or an empty string if no filters apply."""
+       requested = {}
+       for key, value in request_args.items():
+           if key.startswith(FILTER_PARAM_PREFIX) and value:
+               column_param = key[len(FILTER_PARAM_PREFIX):]
+               requested[column_param] = value
+
+       if not requested:
+           return ''
 
         filter_ids = SupersetDatabaseUtils.fetch_native_filter_ids_by_column(dashboard_id)
+
+        # Map URL-friendly names to the original dataset column names.
         columns_by_param = {column.replace('_', '-'): column for column in filter_ids}
         native_filters = {}
         for column_param, raw_value in requested.items():
@@ -56,6 +59,8 @@ class SupersetResourceUtils:
 
         if not native_filters:
             return ''
+
+        # Superset expects Rison encoded as a single URL query parameter value.
         return '?native_filters=' + quote(prison.dumps(native_filters), safe='')
 
     @staticmethod
