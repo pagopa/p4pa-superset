@@ -72,7 +72,7 @@ class SupersetResourceUtils:
         try:
             dashboard_id = SupersetDatabaseUtils.fetch_dashboard_id_by_title(dashboard_title)
             if not dashboard_id:
-                logger.debug('Dashboard title "%s" not found', dashboard_title)
+                logger.debug('Dashboard not found')
                 return default_url
             filters_query = SupersetResourceUtils.build_native_filters_query(dashboard_id, request_args)
             return f"/superset/dashboard/{dashboard_id}/{filters_query}"
