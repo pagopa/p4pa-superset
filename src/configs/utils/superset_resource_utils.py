@@ -28,15 +28,15 @@ class SupersetResourceUtils:
 
     @staticmethod
     def build_native_filters_query(dashboard_id, request_args):
-       """Return the native_filters URL suffix, or an empty string if no filters apply."""
-       requested = {}
-       for key, value in request_args.items():
-           if key.startswith(FILTER_PARAM_PREFIX) and value:
-               column_param = key[len(FILTER_PARAM_PREFIX):]
-               requested[column_param] = value
+        """Return the native_filters URL suffix, or an empty string if no filters apply."""
+        requested = {}
+        for key, value in request_args.items():
+            if key.startswith(FILTER_PARAM_PREFIX) and value:
+                column_param = key[len(FILTER_PARAM_PREFIX):]
+                requested[column_param] = value
 
-       if not requested:
-           return ''
+        if not requested:
+            return ''
 
         filter_ids = SupersetDatabaseUtils.fetch_native_filter_ids_by_column(dashboard_id)
 
