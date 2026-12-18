@@ -9,6 +9,7 @@ class DatasourceEnum(str, Enum):
     ASSESSMENT_CLASSIFICATION = "v_assessment_classified"
     ACCESS_MONITORING = "v_access_monitoring"
     FLOW_FILE_MONITORING = "v_flow_file_monitoring"
+    SEND_NOTIFICATION_STATUS = "v_send_notification_status"
 
 class SupersetDatabaseUtils:
     @staticmethod
