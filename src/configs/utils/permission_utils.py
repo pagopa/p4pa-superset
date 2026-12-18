@@ -5,9 +5,22 @@ from configs.dto.pu_user_info_dto import PUUserInfo
 
 class PermissionUtils:
     __DEFAULT_DATASOURCE_ACCESS_PERMISSION_SET: set[str] = {}
-    __OPERATOR_DATASOURCE_ACCESS_PERMISSION_SET: set[str] = {DatasourceEnum.ASSESSMENT_CLASSIFICATION}
-    __ORGANIZATION_ADMIN_DATASOURCE_ACCESS_PERMISSION_SET: set[str] = {DatasourceEnum.ASSESSMENT_CLASSIFICATION, DatasourceEnum.ACCESS_MONITORING, DatasourceEnum.FLOW_FILE_MONITORING}
-    __BROKER_ADMIN_DATASOURCE_ACCESS_PERMISSION_SET: set[str] = {DatasourceEnum.ASSESSMENT_CLASSIFICATION, DatasourceEnum.ACCESS_MONITORING, DatasourceEnum.FLOW_FILE_MONITORING}
+    __OPERATOR_DATASOURCE_ACCESS_PERMISSION_SET: set[str] = {
+        DatasourceEnum.ASSESSMENT_CLASSIFICATION,
+        DatasourceEnum.SEND_NOTIFICATION_STATUS,
+    }
+    __ORGANIZATION_ADMIN_DATASOURCE_ACCESS_PERMISSION_SET: set[str] = {
+        DatasourceEnum.ASSESSMENT_CLASSIFICATION,
+        DatasourceEnum.ACCESS_MONITORING,
+        DatasourceEnum.FLOW_FILE_MONITORING,
+        DatasourceEnum.SEND_NOTIFICATION_STATUS,
+    }
+    __BROKER_ADMIN_DATASOURCE_ACCESS_PERMISSION_SET: set[str] = {
+        DatasourceEnum.ASSESSMENT_CLASSIFICATION,
+        DatasourceEnum.ACCESS_MONITORING,
+        DatasourceEnum.FLOW_FILE_MONITORING,
+        DatasourceEnum.SEND_NOTIFICATION_STATUS,
+    }
 
     @staticmethod
     def getUserRoleDatasourcePermissionSet(pu_user_info: PUUserInfo) -> set[str]:
