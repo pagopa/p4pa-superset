@@ -11,6 +11,7 @@ from flask_login import login_user
 from flask import request, redirect
 from configs.role_and_permission_manager import RoleAndPermissionManager
 from configs.dto.pu_user_info_dto import PUUserInfo
+from configs.utils.superset_resource_utils import SupersetResourceUtils
 
 USERINFO_URL = os.environ.get('AUTH_BASE_URL') + "/oauth/userinfo"
 logger = logging.getLogger(__name__)
@@ -21,6 +22,9 @@ class CustomAuthView(AuthDBView):
   def __init__(self):
       super(CustomAuthView, self).__init__()
       self.role_and_permission_manager = RoleAndPermissionManager()
+
+  def _resolve_landing_url(self):
+    return SupersetResourceUtils.resolve_dashboard_landing_url(self.appbuilder.get_url_for_index, request.args)
 
   @expose('/sso-login/', methods=['GET','POST'])
   def login(self):
@@ -72,7 +76,7 @@ class CustomAuthView(AuthDBView):
                             headers
                         )
                         login_user(user, remember=False)
-                        return redirect(self.appbuilder.get_url_for_index)
+                        return redirect(self._resolve_landing_url())
                     else:
                          logger.debug('User not found new registration not allowed.')
             except Exception as e:
